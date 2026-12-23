@@ -2,12 +2,16 @@
 
 An interactive report comparing Simple RNN, LSTM, GRU, BiLSTM, and BiGRU architectures.
 
+**Timeline:** originally built May 2024; re-run and uploaded June 2026. The results below are from the June 2026 run.
+
+**How the scores were measured:** the best model (LSTM) reached **92.50% accuracy** and **0.9249 weighted F1** on the AG News test split (7,600 articles). There is no separate validation split: the same test split was used to compare the sweep runs and pick the best model, so these scores may be slightly optimistic. Where this README, the notebook or the W&B report says "validation", it means this test split.
+
 [View Full W&B Report](https://wandb.ai/paritkansal121-harcourt-butler-technical-university/AG-News-Classification/reports/AG-News-Classification-Deep-Learning-Model-Comparison--VmlldzoxNzM2NzUyNw?accessToken=m0lzmumznbh5sjb5sr8p8g6zb58cyz6l0qdwxyjr5eqd4tmkidlioa032rtexpvw)
 
 ## Advanced Performance Analysis
 
-### A. Generalization & Overfitting Analysis (Train-Val Gap)
-*   **Generalization Champion**: The best **LSTM** run (`fluent-sweep-10`) achieved a training accuracy of **94.12%** and a validation accuracy of **92.50%** (a tiny generalization gap of **1.62%**). This indicates excellent regularization and robustness.
+### A. Generalization & Overfitting Analysis (Train-Test Gap)
+*   **Generalization Champion**: The best **LSTM** run (`fluent-sweep-10`) achieved a training accuracy of **94.12%** and a test-split accuracy of **92.50%** (a tiny generalization gap of **1.62%**). This indicates excellent regularization and robustness.
 *   **Overfitting Tendency**: Bidirectional models (**BiLSTM** and **BiGRU**) trained with low dropout (**0.2**) achieved very high training accuracies (up to **95.77%**) but their validation F1 capped around **92.2%** (gap of **~3.5%**). For bidirectional models, raising dropout slightly to **0.3** or **0.4** is recommended to prevent overfitting.
 *   **Underfitting**: The **Simple RNN** suffered from underfitting rather than overfitting. It struggled to capture long-term dependencies, peaking at a training accuracy of only **85.26%**.
 
